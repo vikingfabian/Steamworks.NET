@@ -116,8 +116,16 @@ namespace Steamworks {
 			return InitEx(out SteamErrorMsg) == ESteamAPIInitResult.k_ESteamAPIInitResult_OK;
 		}
 
-		// SteamAPI_Shutdown should be called during process shutdown if possible.
-		public static void Shutdown() {
+        public static bool Init(out ESteamAPIInitResult result, out string SteamErrorMsg)
+        {
+            InteropHelp.TestIfPlatformSupported();
+
+            result = InitEx(out SteamErrorMsg);
+			return result == ESteamAPIInitResult.k_ESteamAPIInitResult_OK;
+        }
+
+        // SteamAPI_Shutdown should be called during process shutdown if possible.
+        public static void Shutdown() {
 			InteropHelp.TestIfPlatformSupported();
 			NativeMethods.SteamAPI_Shutdown();
 			CSteamAPIContext.Clear();
